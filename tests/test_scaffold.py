@@ -373,3 +373,32 @@ def test_le_test_d_un_lab_shell_vise_le_poste_local(tmp_path: Path) -> None:
     joue = _jouer_un_test_de_host(racine, "demo")
     assert joue.returncode == 0, joue.stdout + joue.stderr
     assert "BACKEND local" in joue.stdout
+
+
+# ── Le conftest généré vouvoie l'apprenant ──────────────────────────────────
+
+def test_le_conftest_genere_vouvoie_l_apprenant(tmp_path: Path) -> None:
+    """Le modèle tutoyait en quatre endroits alors que les catalogues vouvoient.
+
+    Le test nomme les formes proscrites pour que le modèle ne revienne pas en
+    arrière.
+    """
+    racine = scaffold.creer_catalogue("essai", tmp_path).racine
+    contenu = (racine / "conftest.py").read_text(encoding="utf-8")
+
+    for interdit in (
+        "Crée-le",
+        "joue `dsoxlab run",
+        "Joue `dsoxlab provision",
+        "ajoute runtime.targets",
+    ):
+        assert interdit not in contenu, f"le conftest généré tutoie : {interdit!r}"
+
+    for attendu in (
+        "Créez-le",
+        "jouez `dsoxlab run",
+        "Jouez `dsoxlab provision",
+        "ajoutez runtime.targets",
+    ):
+        assert attendu in contenu
+

@@ -2086,7 +2086,7 @@ hors ligne, elle se tait.
         "compris (sans lui : « Failed to lock byte 100 ») :",
     "explain_pool_not_found":
         "Cause connue : le pool de stockage libvirt n'existe pas. Une "
-        "installation fraîche n'en déclare aucun. Crée-le :",
+        "installation fraîche n'en déclare aucun. Créez-le :",
     "explain_pool_inactive":
         "Cause connue : le pool de stockage libvirt existe mais n'a jamais été "
         "démarré. Le définir ne suffit pas, rien ne peut y être écrit tant "
@@ -2339,7 +2339,7 @@ hors ligne, elle se tait.
     "err_credentials_azure_file":
         "Fichier {path} absent. Configure-le via « az login ».",
     "err_credentials_proxmox_file":
-        "Fichier {path} absent. Crée-le manuellement avec un token API "
+        "Fichier {path} absent. Créez-le manuellement avec un token API "
         "Proxmox (api_url, token_id, token_secret).",
     "err_inventory_not_provisioned":
         "Aucun hôte n'a d'adresse : l'infrastructure du lab n'est pas "
